@@ -95,7 +95,7 @@ A successful test shows Claude calling `greet` with the name and returning the g
 
 **Test status:** Claude connected successfully, and `greet` and `get_time` were tested.
 
-**Screenshot:** `claude.png` is currently unavailable and still needs to be added if required for the submission.
+**Screenshot:** `claude.png` is saved in the step folder.
 
 ## Connect and test in ChatGPT
 
