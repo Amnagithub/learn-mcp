@@ -1,0 +1,9 @@
+# Copy this file to `.dev.vars` in the same folder. `.dev.vars` is git-ignored
+# and holds real local values; never commit it or paste its contents anywhere.
+#
+# Generate the secret with:  openssl rand -base64 32
+BETTER_AUTH_SECRET="replace-with-a-random-secret"
+# Local dev only. `wrangler dev` serves this address, and Better Auth uses it
+# as the OAuth issuer. The deployed Worker uses the `vars` entry in
+# wrangler.jsonc instead.
+BETTER_AUTH_URL="http://localhost:8787"
