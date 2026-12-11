@@ -108,7 +108,7 @@ The two lists hold different rows even though the same test prompts were typed i
 
 ## Project defence (milestone 4)
 
-_Link: to record._ Up to five minutes, covering four things: that it works in both clients; one tool end to end (`create_note` → `list_notes`, and where the KV key comes from); one tenant-isolation decision (the company travels inside the signed token, is re-read from D1 on every request, and is part of every key); and one change I made (auth moving into a Durable Object, or the issuer fix).
+[Project defence video](https://drive.google.com/file/d/1w5h_JxazWASUeosoRrU5oGC4cafScxGy/view?usp=sharing) (recorded 9 December 2026) — up to five minutes, covering four things: that it works in both clients; one tool end to end (`create_note` → `list_notes`, and where the KV key comes from); one tenant-isolation decision (the company travels inside the signed token, is re-read from D1 on every request, and is part of every key); and one change I made (auth moving into a Durable Object, or the issuer fix).
 
 ## Practice questions
 
