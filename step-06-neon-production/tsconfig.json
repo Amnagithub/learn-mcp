@@ -13,7 +13,7 @@
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["./worker-configuration.d.ts", "@cloudflare/vitest-plugin/types", "node"]
+    "types": ["@cloudflare/vitest-plugin/types", "node"]
   },
-  "include": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts"]
+  "include": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "cloudflare.config.ts", ".cloudflare/types"]
 }

@@ -92,7 +92,7 @@ export async function readDatabaseUrl(): Promise<{ url: string; source: string }
   );
 }
 
-/** `.dev.vars` allows the value to be quoted, as `wrangler` does. */
+/** `.dev.vars` allows the value to be quoted, as `cf` does. */
 function unquote(value: string): string {
   const doubleQuoted = value.startsWith('"') && value.endsWith('"');
   const singleQuoted = value.startsWith("'") && value.endsWith("'");

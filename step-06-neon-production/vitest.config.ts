@@ -10,9 +10,16 @@ export default defineConfig(async () => {
   return {
     plugins: [
       cloudflareTest({
-        wrangler: { configPath: "./wrangler.jsonc" },
+        // The plugin reads the Worker from `cloudflare.config.ts`.
+        config: true,
         // `TEST_MIGRATIONS` exists only here: it hands the SQL to the setup file.
-        miniflare: { bindings: { TEST_MIGRATIONS: migrations } },
+        // The secret is a throwaway for the tests, so a run needs no `.dev.vars`.
+        miniflare: {
+          bindings: {
+            TEST_MIGRATIONS: migrations,
+            BETTER_AUTH_SECRET: "test-only-secret-never-used-outside-tests",
+          },
+        },
       }),
     ],
     test: {

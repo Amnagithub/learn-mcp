@@ -14,7 +14,7 @@ export function createAuth(bindings: Env) {
     // Typed as a required secret, but a missing value is a setup mistake worth
     // naming instead of a confusing 500 on the first sign-in.
     throw new Error(
-      "BETTER_AUTH_SECRET is not set. Put it in .dev.vars locally and run `wrangler secret put BETTER_AUTH_SECRET` before deploying.",
+      "BETTER_AUTH_SECRET is not set. Put it in .dev.vars locally and run `npx cf workers secrets update BETTER_AUTH_SECRET` before deploying.",
     );
   }
 

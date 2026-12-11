@@ -21,7 +21,7 @@ export interface DatabaseEnv {
  * or by the database restarting. Node's `pg` reports that as an `error` event
  * on the client. An event with no listener is re-thrown as an unhandled error,
  * which on Workers aborts the request and hides the real cause. Logging the
- * message turns it into a warning in `wrangler tail`.
+ * message turns it into a warning in `cf observability tail`.
  *
  * The connection string is never logged: it carries a password, and log lines
  * are the easiest place for a credential to end up.
