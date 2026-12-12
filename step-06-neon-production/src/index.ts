@@ -7,6 +7,7 @@ import { createAuth } from "./auth";
 import { forwardAuth } from "./auth-service";
 import { mcpResourceUrl, tokenIssuer } from "./auth-options";
 import { consentPage, signInPage } from "./pages";
+import { registerOrderTools } from "./order-tools";
 import { registerSalesTools } from "./sales-tools";
 import { resolveTenant, runWithTenant, TenantError, requireTenant } from "./tenant";
 
@@ -50,6 +51,7 @@ function createServer() {
   });
 
   registerSalesTools(server);
+  registerOrderTools(server);
 
   // Admin-only on purpose: it returns other people's email addresses, so it is
   // a permission check, not just a filter. The role comes from D1 for this

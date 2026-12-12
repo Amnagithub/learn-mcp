@@ -7,10 +7,9 @@
  * return a short text answer beside structured content. No handler accepts
  * SQL, a table name or a company id from the model.
  */
-import { env } from "cloudflare:workers";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
-import { query, withDatabase } from "./db";
+import { forTenant } from "./db";
 import {
   BUSINESS_QUESTION_IDS,
   COMPARE_QUESTION_IDS,
@@ -80,7 +79,7 @@ function databaseFailure(error: unknown) {
     content: [
       {
         type: "text" as const,
-        text: "The sales database could not answer that. Check that DATABASE_URL is set for this Worker and that the migrations have run on its branch, then try again.",
+        text: "The sales database could not answer that. Check that the HYPERDRIVE binding is set for this Worker and that the migrations have run on its branch, then try again.",
       },
     ],
   };
@@ -104,20 +103,20 @@ export function registerSalesTools(server: McpServer): void {
       const tenant = requireTenant();
 
       try {
-        const tables = await withDatabase(env, async (client) => {
-          const columns = await client.query<SchemaColumnRow>(SCHEMA_COLUMNS_SQL);
-          const constraints = await client.query<SchemaConstraintRow>(
+        const tables = await forTenant(tenant, async (query) => {
+          const columns = await query<SchemaColumnRow>(SCHEMA_COLUMNS_SQL);
+          const constraints = await query<SchemaConstraintRow>(
             SCHEMA_CONSTRAINTS_SQL,
           );
-          const counts = await client.query<Record<string, number>>(
+          const counts = await query<Record<string, number>>(
             SCHEMA_COUNTS_SQL,
             [tenant.organizationId],
           );
 
           return describeTables(
-            columns.rows,
-            constraints.rows,
-            counts.rows[0] ?? {},
+            columns,
+            constraints,
+            counts[0] ?? {},
           );
         });
 
@@ -187,13 +186,14 @@ export function registerSalesTools(server: McpServer): void {
       }
 
       try {
-        const rows = await query<SalesRow>(
-          env,
-          QUESTION_SPECS[question].sql,
-          questionParams(question, tenant.organizationId, {
-            limit,
-            customer: customer?.trim(),
-          }),
+        const rows = await forTenant(tenant, (query) =>
+          query<SalesRow>(
+            QUESTION_SPECS[question].sql,
+            questionParams(question, tenant.organizationId, {
+              limit,
+              customer: customer?.trim(),
+            }),
+          ),
         );
 
         return {
@@ -258,26 +258,26 @@ export function registerSalesTools(server: McpServer): void {
       const tenant = requireTenant();
 
       try {
-        const result = await withDatabase(env, async (client) => {
-          const flat = await client.query<SalesRow>(
+        const result = await forTenant(tenant, async (query) => {
+          const flat = await query<SalesRow>(
             FLAT_SQL[question],
             flatParams(question, limit),
           );
 
-          const normalized = await client.query<SalesRow>(
+          const normalized = await query<SalesRow>(
             QUESTION_SPECS[question].sql,
             questionParams(question, tenant.organizationId, { limit }),
           );
 
-          const facts = await client.query<ComparisonFacts>(
+          const [facts] = await query<ComparisonFacts>(
             COMPARISON_FACTS_SQL,
             [tenant.organizationId],
           );
 
           return {
-            flat: flat.rows,
-            normalized: normalized.rows,
-            facts: facts.rows[0],
+            flat,
+            normalized,
+            facts,
           };
         });
 

@@ -9,7 +9,8 @@
     "typecheck": "cf workers types && tsc",
     "test": "vitest run",
     "migrate": "node scripts/migrate.ts",
-    "seed": "node scripts/seed-org.ts"
+    "seed": "node scripts/seed-org.ts",
+    "matrix": "node scripts/data-matrix.ts"
   },
   "dependencies": {
     "@better-auth/cimd": "^1.7.30",

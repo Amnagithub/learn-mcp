@@ -334,7 +334,7 @@ export function formatAmount(value: string | number): string {
  * A small Markdown table, because some clients pass only the text content to
  * the model. A JSON-only answer would arrive there as `[object Object]`.
  */
-export function formatRows(rows: readonly SalesRow[]): string {
+export function formatRows<Row extends object>(rows: readonly Row[]): string {
   if (rows.length === 0) {
     return "_No rows._";
   }
@@ -349,7 +349,9 @@ export function formatRows(rows: readonly SalesRow[]): string {
   const header = `| ${columns.join(" | ")} |`;
   const rule = `| ${columns.map(() => "---").join(" | ")} |`;
   const body = rows.map((row) => {
-    const cells = columns.map((column) => formatCell(row[column]));
+    const cells = columns.map((column) =>
+      formatCell(row[column as keyof Row]),
+    );
     return `| ${cells.join(" | ")} |`;
   });
 
