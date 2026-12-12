@@ -1,0 +1,30 @@
+import { defineConfig } from "vitest/config";
+import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
+
+export default defineConfig(async () => {
+  // The tests use the real auth tables, so the test database is built from the
+  // very migration D1 is given. A hand-written test schema would be a second
+  // source of truth and could drift from the real one.
+  const migrations = await readD1Migrations("./migrations");
+
+  return {
+    plugins: [
+      cloudflareTest({
+        // The plugin reads the Worker from `cloudflare.config.ts`.
+        config: true,
+        // `TEST_MIGRATIONS` exists only here: it hands the SQL to the setup file.
+        // The secret is a throwaway for the tests, so a run needs no `.dev.vars`.
+        miniflare: {
+          bindings: {
+            TEST_MIGRATIONS: migrations,
+            BETTER_AUTH_SECRET: "test-only-secret-never-used-outside-tests",
+          },
+        },
+      }),
+    ],
+    test: {
+      include: ["test/**/*.test.ts"],
+      setupFiles: ["./test/apply-migrations.ts"],
+    },
+  };
+});

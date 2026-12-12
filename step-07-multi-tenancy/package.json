@@ -1,0 +1,36 @@
+{
+  "name": "learn-mcp-step-07",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "deploy": "cf deploy",
+    "typecheck": "cf workers types && tsc",
+    "test": "vitest run",
+    "migrate": "node scripts/migrate.ts",
+    "migrate-tenants": "node scripts/migrate-tenants.ts",
+    "seed": "node scripts/seed-org.ts",
+    "tenant-tier": "node scripts/set-tenant-tier.ts",
+    "matrix": "node scripts/data-matrix.ts"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.30",
+    "@better-auth/mcp": "^1.7.30",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.34.1",
+    "better-auth": "^1.7.30",
+    "pg": "^8.23.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "@cloudflare/vitest-plugin": "1.10.3",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "cf": "^1.1.0",
+    "typescript": "7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "5.1.2"
+  }
+}
