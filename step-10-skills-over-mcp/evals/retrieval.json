@@ -1,0 +1,66 @@
+{
+  "description": "Retrieval question set for step 08. Each question is asked against one company's policies. 'expect' is either the passage that should appear in the top 3 (document title + line_start) or 'abstain'.",
+  "threshold_note": "The search tool uses a similarity threshold; questions marked abstain must return abstained=true.",
+  "questions": [
+    {
+      "company": "acme",
+      "question": "new customer discount first order 10 percent",
+      "expect": { "document": "discounts.md", "line_start": 2 }
+    },
+    {
+      "company": "acme",
+      "question": "opened items return faulty eligible",
+      "expect": { "document": "returns.md", "line_start": 3 }
+    },
+    {
+      "company": "acme",
+      "question": "credit customers pay within 30 days invoice",
+      "expect": { "document": "credit-terms.md", "line_start": 2 }
+    },
+    {
+      "company": "acme",
+      "question": "clearance items no discount",
+      "expect": { "document": "discounts.md", "line_start": 4 }
+    },
+    {
+      "company": "acme",
+      "question": "unopened items returned within 14 days full refund",
+      "expect": { "document": "returns.md", "line_start": 2 }
+    },
+    {
+      "company": "acme",
+      "question": "Do you offer same-day drone delivery to the moon?",
+      "expect": "abstain"
+    },
+    {
+      "company": "bolt",
+      "question": "new customer discount first order 5 percent",
+      "expect": { "document": "discounts.md", "line_start": 2 }
+    },
+    {
+      "company": "bolt",
+      "question": "unopened items returned within 7 days full refund",
+      "expect": { "document": "returns.md", "line_start": 2 }
+    },
+    {
+      "company": "bolt",
+      "question": "credit customers pay within 15 days invoice",
+      "expect": { "document": "credit-terms.md", "line_start": 2 }
+    },
+    {
+      "company": "bolt",
+      "question": "orders above 100000 manager approval discount",
+      "expect": { "document": "discounts.md", "line_start": 3 }
+    },
+    {
+      "company": "bolt",
+      "question": "opened items not eligible return unless faulty",
+      "expect": { "document": "returns.md", "line_start": 3 }
+    },
+    {
+      "company": "bolt",
+      "question": "What is your policy on employee vacation days?",
+      "expect": "abstain"
+    }
+  ]
+}
