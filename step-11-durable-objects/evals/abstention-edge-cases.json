@@ -1,0 +1,13 @@
+{
+  "description": "Supplementary abstention edge cases for step 08. These questions are outside the policy corpus and must abstain. They do not replace or change the baseline retrieval eval.",
+  "questions": [
+    { "company": "acme", "question": "Do you offer same-day delivery to customers?", "expect": "abstain" },
+    { "company": "acme", "question": "What is the warranty period for electronic products?", "expect": "abstain" },
+    { "company": "acme", "question": "How many paid leave days do employees get per year?", "expect": "abstain" },
+    { "company": "acme", "question": "What are your store opening hours on weekends?", "expect": "abstain" },
+    { "company": "bolt", "question": "Do you provide free shipping on large orders?", "expect": "abstain" },
+    { "company": "bolt", "question": "Is there a warranty on damaged products after purchase?", "expect": "abstain" },
+    { "company": "bolt", "question": "What is the employee sick leave policy?", "expect": "abstain" },
+    { "company": "bolt", "question": "What time does the store close on Fridays?", "expect": "abstain" }
+  ]
+}
