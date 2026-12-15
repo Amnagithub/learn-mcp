@@ -1,0 +1,19 @@
+# Copy this file to `.dev.vars` in the same folder. `.dev.vars` is git-ignored
+# and holds real local values; never commit it or paste its contents anywhere.
+#
+# Generate the secret with:  openssl rand -base64 32
+BETTER_AUTH_SECRET="replace-with-a-random-secret"
+# Local dev only. `npx cf dev` serves this address, and Better Auth uses it
+# as the OAuth issuer. The deployed Worker uses the `BETTER_AUTH_URL` entry in
+# cloudflare.config.ts instead.
+BETTER_AUTH_URL="http://localhost:8787"
+# The Neon branch this step uses. Paste its connection string here for local
+# runs, and set the same value as a Worker secret with:
+#   npx cf workers secrets update DATABASE_URL
+# The real value never goes in this example file. Use the pooled host.
+DATABASE_URL="postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require"
+# The dedicated database an enterprise company uses, if this deployment has
+# one. `npm run migrate-tenants` reads it as well as DATABASE_URL, so both
+# databases receive the same migrations. Omit it when every company is on the
+# shared tier. Never commit the real value.
+DATABASE_URL_ENTERPRISE="postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require"
