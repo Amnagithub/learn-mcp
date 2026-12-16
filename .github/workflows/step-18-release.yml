@@ -38,11 +38,16 @@ jobs:
       - run: npm test
       - run: bash scripts/check-architecture.sh
       # Build once, deploy that exact build later (cf deploy --prebuilt).
+      # `cf build` writes a Build Output Specification to `.cloudflare/output`,
+      # not to `dist`, and the folder is hidden: without `include-hidden-files`
+      # the artifact would upload empty and the deploy jobs would fail at
+      # download with "Artifact not found".
       - run: npx cf build
       - uses: actions/upload-artifact@v4
         with:
           name: worker-build
-          path: step-18-deploy-and-test/dist
+          path: step-18-deploy-and-test/.cloudflare/output
+          include-hidden-files: true
 
   staging:
     needs: test
@@ -61,17 +66,19 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: worker-build
-          path: step-18-deploy-and-test/dist
+          path: step-18-deploy-and-test/.cloudflare/output
       - name: Deploy staging
         run: |
-          cat > .dev.vars.deploy <<EOF
-          BETTER_AUTH_SECRET=${{ secrets.BETTER_AUTH_SECRET }}
-          CONFIRM_SECRET=${{ secrets.CONFIRM_SECRET }}
-          EOF
+          # printf, not an indented heredoc: YAML indentation would become part
+          # of each secret value.
+          printf 'BETTER_AUTH_SECRET=%s\nCONFIRM_SECRET=%s\n' \
+            "$BETTER_AUTH_SECRET" "$CONFIRM_SECRET" > .dev.vars.deploy
           npx cf deploy --prebuilt --mode staging --secrets-file .dev.vars.deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          CONFIRM_SECRET: ${{ secrets.CONFIRM_SECRET }}
 
   eval-gate:
     needs: staging
@@ -117,14 +124,16 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: worker-build
-          path: step-18-deploy-and-test/dist
+          path: step-18-deploy-and-test/.cloudflare/output
       - name: Deploy production
         run: |
-          cat > .dev.vars.deploy <<EOF
-          BETTER_AUTH_SECRET=${{ secrets.BETTER_AUTH_SECRET }}
-          CONFIRM_SECRET=${{ secrets.CONFIRM_SECRET }}
-          EOF
+          # printf, not an indented heredoc: YAML indentation would become part
+          # of each secret value.
+          printf 'BETTER_AUTH_SECRET=%s\nCONFIRM_SECRET=%s\n' \
+            "$BETTER_AUTH_SECRET" "$CONFIRM_SECRET" > .dev.vars.deploy
           npx cf deploy --prebuilt --mode production --secrets-file .dev.vars.deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          CONFIRM_SECRET: ${{ secrets.CONFIRM_SECRET }}
