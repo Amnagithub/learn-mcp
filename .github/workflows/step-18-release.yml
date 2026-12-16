@@ -37,15 +37,21 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: bash scripts/check-architecture.sh
-      # Build once, deploy that exact build later (cf deploy --prebuilt).
-      # `cf build` writes a Build Output Specification to `.cloudflare/output`,
-      # not to `dist`, and the folder is hidden: without `include-hidden-files`
-      # the artifact would upload empty and the deploy jobs would fail at
-      # download with "Artifact not found".
-      - run: npx cf build
+      # Build once per mode and deploy that exact build later (--prebuilt).
+      # The Build Output records the mode it was built with, and a deploy in
+      # another mode refuses it, so staging and production each get their own
+      # build. `cf build` writes to `.cloudflare/output`, which is hidden:
+      # without include-hidden-files the artifact would upload empty.
+      - run: npx cf build --mode staging
       - uses: actions/upload-artifact@v4
         with:
-          name: worker-build
+          name: worker-build-staging
+          path: step-18-deploy-and-test/.cloudflare/output
+          include-hidden-files: true
+      - run: npx cf build --mode production
+      - uses: actions/upload-artifact@v4
+        with:
+          name: worker-build-production
           path: step-18-deploy-and-test/.cloudflare/output
           include-hidden-files: true
 
@@ -65,7 +71,7 @@ jobs:
       - run: npm ci
       - uses: actions/download-artifact@v4
         with:
-          name: worker-build
+          name: worker-build-staging
           path: step-18-deploy-and-test/.cloudflare/output
       - name: Deploy staging
         run: |
@@ -123,7 +129,7 @@ jobs:
       - run: npm ci
       - uses: actions/download-artifact@v4
         with:
-          name: worker-build
+          name: worker-build-production
           path: step-18-deploy-and-test/.cloudflare/output
       - name: Deploy production
         run: |
