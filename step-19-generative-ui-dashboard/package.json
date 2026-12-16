@@ -1,0 +1,53 @@
+{
+  "name": "learn-mcp-step-19",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:widgets": "node scripts/build-widgets.ts",
+    "dev": "npm run build:widgets && cf dev",
+    "deploy": "npm run build:widgets && cf deploy",
+    "deploy:dev": "npm run build:widgets && cf deploy --mode dev",
+    "deploy:staging": "npm run build:widgets && cf deploy --mode staging",
+    "deploy:production": "npm run build:widgets && cf deploy --mode production",
+    "typecheck": "npm run build:widgets && cf workers types && tsc && tsc -p widgets",
+    "test": "npm run build:widgets && vitest run",
+    "migrate": "node scripts/migrate.ts",
+    "migrate-tenants": "node scripts/migrate-tenants.ts",
+    "seed": "node scripts/seed-org.ts",
+    "evals": "node evals/run-evals.ts",
+    "evals:dashboard": "node evals/run-evals.ts --dataset evals/dashboard-prompts.json",
+    "check:architecture": "bash scripts/check-architecture.sh",
+    "tenant-tier": "node scripts/set-tenant-tier.ts",
+    "matrix": "node scripts/data-matrix.ts",
+    "embed": "node scripts/embed.ts",
+    "eval:retrieval": "node scripts/eval-retrieval.ts --kind baseline --dataset ../evals/retrieval.json",
+    "eval:abstention": "node scripts/eval-retrieval.ts --kind abstention --dataset ../evals/abstention-edge-cases.json"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.30",
+    "@better-auth/mcp": "^1.7.30",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@opentelemetry/api": "^1.10.0",
+    "agents": "0.34.1",
+    "better-auth": "^1.7.30",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "@cloudflare/vitest-plugin": "1.10.3",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "cf": "^1.1.0",
+    "esbuild": "^0.28.2",
+    "typescript": "7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "5.1.2"
+  }
+}

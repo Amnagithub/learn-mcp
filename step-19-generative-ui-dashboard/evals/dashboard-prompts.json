@@ -1,0 +1,102 @@
+[
+  {
+    "id": "D01",
+    "prompt": "How did we do last quarter?",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "sales_overview" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D02",
+    "prompt": "How did March 2026 go?",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "month_review", "month": "2026-03" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D03",
+    "prompt": "Give me the big picture for the company.",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "sales_overview" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D04",
+    "prompt": "Which products earned the most?",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "top_products" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D05",
+    "prompt": "Who are our best customers, with their totals?",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "best_customers" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D06",
+    "prompt": "Show me the newest orders with a few totals beside them.",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "recent_orders" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D07",
+    "prompt": "How is revenue split across product categories?",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "category_breakdown" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D08",
+    "prompt": "I want to enter an order by hand.",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "order_entry" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D09",
+    "prompt": "How are our recent bulk imports going?",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "pending_imports" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D10",
+    "prompt": "Show my draft order and the company's imports together.",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "draft_and_imports" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D11",
+    "prompt": "What is happening with our sales reports?",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "report_status" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D12",
+    "prompt": "What is our revenue this month?",
+    "expect": { "tool": "get_kpi_cards", "arguments": { "period": "this_month" }, "widget": "ui://stockroom/kpi-card.html" }
+  },
+  {
+    "id": "D13",
+    "prompt": "How are we doing this year so far?",
+    "expect": { "tool": "get_kpi_cards", "arguments": { "period": "this_year" }, "widget": "ui://stockroom/kpi-card.html" }
+  },
+  {
+    "id": "D14",
+    "prompt": "Show me December 2026 in detail.",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "month_review", "month": "2026-12" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D15",
+    "prompt": "Top five customers, ranked by what they spent.",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "best_customers", "limit": 5 }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D16",
+    "prompt": "Where does our money come from, by category?",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "category_breakdown" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D17",
+    "prompt": "Give me a dashboard for how sales are trending.",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "sales_overview" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D18",
+    "prompt": "I need the order form so I can fill in a sale myself.",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "order_entry" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D19",
+    "prompt": "Open my workspace: my draft order and the imports.",
+    "expect": { "tool": "open_dashboard", "arguments": { "intent": "draft_and_imports" }, "widget": "ui://stockroom/dashboard.html" }
+  },
+  {
+    "id": "D20",
+    "prompt": "Give me the headline numbers for all time.",
+    "expect": { "tool": "get_kpi_cards", "arguments": { "period": "all_time" }, "widget": "ui://stockroom/kpi-card.html" }
+  }
+]
