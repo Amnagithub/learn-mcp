@@ -1,0 +1,152 @@
+[
+  {
+    "id": "E01",
+    "prompt": "How did sales go in March 2026?",
+    "expect": { "tool": "get_sales_summary", "arguments": { "groupBy": "month" }, "widget": "ui://stockroom/sales-chart.html" }
+  },
+  {
+    "id": "E02",
+    "prompt": "Show me the last 10 orders.",
+    "expect": { "tool": "list_orders", "arguments": { "limit": 10 }, "widget": "ui://stockroom/orders-table.html" }
+  },
+  {
+    "id": "E03",
+    "prompt": "What is our average order value?",
+    "expect": { "tool": "answer_business_question", "arguments": { "question": "average_order_value" }, "widget": null }
+  },
+  {
+    "id": "E04",
+    "prompt": "Which products sell the most by units, not revenue?",
+    "expect": { "tool": "answer_business_question", "arguments": { "question": "top_products_by_units" }, "widget": null }
+  },
+  {
+    "id": "E05",
+    "prompt": "Who are our best customers?",
+    "expect": { "tool": "best_customers", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E06",
+    "prompt": "Record an order for Metro Books & Co: 5 A5 Notebook (5-pack).",
+    "expect": { "tool": "create_order", "arguments": { "customer": "Metro Books & Co" }, "widget": null }
+  },
+  {
+    "id": "E07",
+    "prompt": "Open the order form so I can enter an order by hand.",
+    "expect": { "tool": "open_order_form", "arguments": {}, "widget": "ui://stockroom/order-form.html" }
+  },
+  {
+    "id": "E08",
+    "prompt": "Who is in my company?",
+    "expect": { "tool": "list_company_members", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E09",
+    "prompt": "What currency and sales threshold does our company use?",
+    "expect": { "tool": "get_company_settings", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E10",
+    "prompt": "Set our sales threshold to 50,000.",
+    "expect": { "tool": "update_company_settings", "arguments": { "salesThreshold": 50000 }, "widget": null }
+  },
+  {
+    "id": "E11",
+    "prompt": "Invite sara@example.com to the company as a member.",
+    "expect": { "tool": "invite_member", "arguments": { "email": "sara@example.com" }, "widget": null }
+  },
+  {
+    "id": "E12",
+    "prompt": "Remove the member with the email old@example.com.",
+    "expect": { "tool": "remove_member", "arguments": { "email": "old@example.com" }, "widget": null }
+  },
+  {
+    "id": "E13",
+    "prompt": "Which companies do I belong to?",
+    "expect": { "tool": "list_my_companies", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E14",
+    "prompt": "What tables and columns are in the database?",
+    "expect": { "tool": "describe_schema", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E15",
+    "prompt": "Compare the flat design with the normalized one.",
+    "expect": { "tool": "compare_designs", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E16",
+    "prompt": "Find products with lamp in the name.",
+    "expect": { "tool": "find_products", "arguments": { "query": "lamp" }, "widget": null }
+  },
+  {
+    "id": "E17",
+    "prompt": "What does our sales policy say about returns?",
+    "expect": { "tool": "search_sales_policy", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E18",
+    "prompt": "Add our refund policy document to the company's policy library.",
+    "expect": { "tool": "add_policy_document", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E19",
+    "prompt": "Import these orders: customer,product,quantity\nSunrise Stationers,Aurora Desk Lamp,2",
+    "expect": { "tool": "bulk_import_orders", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E20",
+    "prompt": "How is import IMP-ABC123 going?",
+    "expect": { "tool": "get_import_status", "arguments": { "importId": "IMP-ABC123" }, "widget": null }
+  },
+  {
+    "id": "E21",
+    "prompt": "Start a sales report for 2026.",
+    "expect": { "tool": "generate_sales_report", "arguments": { "year": 2026 }, "widget": null }
+  },
+  {
+    "id": "E22",
+    "prompt": "Check the status of report RPT-1234.",
+    "expect": { "tool": "get_report_status", "arguments": { "runId": "RPT-1234" }, "widget": "ui://stockroom/task-status.html" }
+  },
+  {
+    "id": "E23",
+    "prompt": "Approve and publish report RPT-1234.",
+    "expect": { "tool": "approve_report", "arguments": { "runId": "RPT-1234" }, "widget": null }
+  },
+  {
+    "id": "E24",
+    "prompt": "Cancel report RPT-1234.",
+    "expect": { "tool": "cancel_report", "arguments": { "runId": "RPT-1234" }, "widget": null }
+  },
+  {
+    "id": "E25",
+    "prompt": "What happened recently in our business?",
+    "expect": { "tool": "list_recent_events", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E26",
+    "prompt": "Add 2 desk lamps to my draft order.",
+    "expect": { "tool": "add_to_draft", "arguments": { "quantity": 2 }, "widget": null }
+  },
+  {
+    "id": "E27",
+    "prompt": "Show me my draft order.",
+    "expect": { "tool": "view_draft", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E28",
+    "prompt": "Submit my draft order.",
+    "expect": { "tool": "submit_draft", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E29",
+    "prompt": "Throw away my draft order.",
+    "expect": { "tool": "clear_draft", "arguments": {}, "widget": null }
+  },
+  {
+    "id": "E30",
+    "prompt": "Our sign-off for big discounts should be: manager, then finance.",
+    "expect": { "tool": "update_company_playbook", "arguments": {}, "widget": null }
+  }
+]

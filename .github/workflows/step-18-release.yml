@@ -1,0 +1,130 @@
+# Tests gate every deploy. A push to main deploys staging; production only
+# runs when a person starts it and approves the `production` environment
+# (Settings -> Environments -> production -> required reviewers).
+#
+# Repository secrets needed: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID,
+# BETTER_AUTH_SECRET, CONFIRM_SECRET. For the eval gate: ANTHROPIC_API_KEY and
+# MCP_EVAL_TOKEN (without them, the gate says it was skipped).
+name: step 18 release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Where to deploy
+        type: choice
+        options: [staging, production]
+        default: staging
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-18-deploy-and-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: bash scripts/check-architecture.sh
+      # Build once, deploy that exact build later (cf deploy --prebuilt).
+      - run: npx cf build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: worker-build
+          path: step-18-deploy-and-test/dist
+
+  staging:
+    needs: test
+    if: github.event_name == 'push' || inputs.environment == 'staging'
+    runs-on: ubuntu-latest
+    environment: staging
+    defaults:
+      run:
+        working-directory: step-18-deploy-and-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: worker-build
+          path: step-18-deploy-and-test/dist
+      - name: Deploy staging
+        run: |
+          cat > .dev.vars.deploy <<EOF
+          BETTER_AUTH_SECRET=${{ secrets.BETTER_AUTH_SECRET }}
+          CONFIRM_SECRET=${{ secrets.CONFIRM_SECRET }}
+          EOF
+          npx cf deploy --prebuilt --mode staging --secrets-file .dev.vars.deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  eval-gate:
+    needs: staging
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-18-deploy-and-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      # Blocks the release when the pass rate drops. Skipped (with a note, not
+      # a failure) when the repo has no API key, as the zero-cost workflow does.
+      - name: Eval against staging
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "No ANTHROPIC_API_KEY in this repo: eval gate skipped (manual pass instead)."
+            exit 0
+          fi
+          npm run evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MCP_EVAL_TOKEN: ${{ secrets.MCP_EVAL_TOKEN }}
+          MCP_EVAL_URL: https://learn-mcp-step-18-staging.amna-build-mcp.workers.dev/mcp
+
+  production:
+    needs: [test, eval-gate]
+    if: github.event_name == 'workflow_dispatch' && inputs.environment == 'production'
+    runs-on: ubuntu-latest
+    # Manual approval: the job waits until a reviewer approves it.
+    environment: production
+    defaults:
+      run:
+        working-directory: step-18-deploy-and-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: worker-build
+          path: step-18-deploy-and-test/dist
+      - name: Deploy production
+        run: |
+          cat > .dev.vars.deploy <<EOF
+          BETTER_AUTH_SECRET=${{ secrets.BETTER_AUTH_SECRET }}
+          CONFIRM_SECRET=${{ secrets.CONFIRM_SECRET }}
+          EOF
+          npx cf deploy --prebuilt --mode production --secrets-file .dev.vars.deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
